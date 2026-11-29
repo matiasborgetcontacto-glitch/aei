@@ -32,6 +32,7 @@ Responder siempre en español rioplatense.
 - Descripción en 3 bloques de código:
   1. Título con un emoji.
   (El título que va DENTRO del video NO lleva emoji: la fuente no lo tiene y sale un cuadradito.)
+  (Dos cámaras con invitado arriba: `--logo-y 960-h/2` para que el logo de Kick vaya en la línea del medio y no tape la cara.)
   2. Descripción para TT/FB + `#lacobra #davoxeneize #412 #futbol`.
   3. Descripción para YT de 100 caracteres o menos + `#shorts`.
 

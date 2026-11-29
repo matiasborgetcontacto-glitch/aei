@@ -3,7 +3,7 @@
 #   python3 clip.py words SRC.mp4 OUT.json            -> transcribe (palabras con tiempos)
 #   python3 clip.py cut SRC.mp4 SRC.json NAME '[[a,b],...]'   -> NAME.mp4 + NAME.json
 #   python3 clip.py compose SRC.mp4 SRC.json NAME '[[a,b,"full:X"],[a,b,"split:XTOP:XBOT"]]'  -> vertical ya armado (usar fx con --vf scale=1080:1920)
-#   python3 clip.py fx NAME 'TITULO *ROJO*' OUT.mp4 [--crop W:H:X:Y] [--split TOPCROP BOTCROP] [--ty 1074] [--card img --card-at 4.3] [--nozoom] [--vf FILTRO_PROPIO]
+#   python3 clip.py fx NAME 'TITULO *ROJO*' OUT.mp4 [--crop W:H:X:Y] [--split TOPCROP BOTCROP] [--ty 1074] [--card img --card-at 4.3] [--nozoom] [--vf FILTRO_PROPIO] [--logo-y EXPR (ej. 960-h/2 para dos cámaras)]
 import json, sys, subprocess, os, math
 from PIL import Image
 H = os.path.dirname(os.path.abspath(__file__))
@@ -109,7 +109,7 @@ def fx(name, title, outp, opts):
         inp+=['-loop','1','-i',opts['card']]
         fc+=";[%d:v]format=rgba,fade=in:st=%.2f:d=0.2:alpha=1[c];[b1][c]overlay=(W-w)/2:1185:shortest=1:enable='gte(t,%.2f)'[b2]"%(k,at,at); last='b2'; k+=1
     inp+=['-loop','1','-i',os.path.join(H,'kick_logo.png'),'-i',os.path.join(H,'click.mp3')]
-    fc+=";[%s][%d:v]overlay=(W-w)/2:35:shortest=1,format=yuv420p[v];[0:a]afade=t=out:st=%.2f:d=0.25[a0];[%d:a]volume=0.9[ck];[a0][ck]amix=inputs=2:duration=first:normalize=0[au]"%(last,k,D-0.25,k+1)
+    fc+=";[%s][%d:v]overlay=(W-w)/2:%s:shortest=1,format=yuv420p[v];[0:a]afade=t=out:st=%.2f:d=0.25[a0];[%d:a]volume=0.9[ck];[a0][ck]amix=inputs=2:duration=first:normalize=0[au]"%(last,k,opts.get("logo-y","35"),D-0.25,k+1)
     subprocess.run(['ffmpeg','-nostdin','-v','error','-y']+inp+['-filter_complex',fc,'-map','[v]','-map','[au]','-t','%.2f'%D,'-c:v','libx264','-preset','medium','-crf','18','-threads','2','-c:a','aac','-b:a','192k','-movflags','+faststart',outp],check=True)
     print('ok',outp)
 
