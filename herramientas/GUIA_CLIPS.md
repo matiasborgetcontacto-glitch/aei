@@ -34,6 +34,7 @@ Responder siempre en español rioplatense.
   (El título que va DENTRO del video NO lleva emoji: la fuente no lo tiene y sale un cuadradito.)
   (Dos cámaras con invitado arriba: `--logo-y 960-h/2` para que el logo de Kick vaya en la línea del medio y no tape la cara.)
   (Si están los dos en la misma cámara (presencial): partir en dos con crop de cada uno, `--ty 800` y el logo arriba (sin --logo-y), así el título queda sobre la línea y no tapa caras.)
+  (Mejor: `python3 herramientas/seguir.py CLIP.mp4 > vf.txt` y `fx ... --ty 800 --vf "$(cat vf.txt)"`: el recorte sigue la cara de cada uno, así el invitado se ve grande. Ignora caras chicas de cuadros del fondo.)
   2. Descripción para TT/FB + `#lacobra #davoxeneize #412 #futbol`.
   3. Descripción para YT de 100 caracteres o menos + `#shorts`.
 
