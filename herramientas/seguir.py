@@ -10,7 +10,9 @@ app=FaceAnalysis(name='buffalo_l',allowed_modules=['detection']); app.prepare(ct
 T=list(np.arange(0,d,1.0)); L=[];R=[]
 for t in T:
     raw=subprocess.run(['ffmpeg','-v','error','-ss',str(t),'-i',src,'-frames:v','1','-f','rawvideo','-pix_fmt','bgr24','-'],capture_output=True).stdout
-    im=np.frombuffer(raw,np.uint8).reshape(1080,1920,3); l=r=None
+    l=r=None
+    if len(raw)!=1080*1920*3: L.append(None); R.append(None); continue
+    im=np.frombuffer(raw,np.uint8).reshape(1080,1920,3)
     for f in app.get(im):
         x0,y0,x1,y1=f.bbox; c=((x0+x1)/2,(y0+y1)/2,x1-x0)
         if c[2]<80: continue  # caras chicas = cuadros/pósters de fondo
